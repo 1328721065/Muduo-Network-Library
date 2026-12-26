@@ -15,13 +15,13 @@
 ## 从建立连接到收到回显
 
 ```mermaid
-flowchart LR
-    A["Acceptor<br/>接受新连接"] --> B["TcpServer<br/>创建连接对象"]
-    B -->|"注册"| D["Channel<br/>分发事件"]
-    E["EventLoop<br/>事件循环"] --> F["EPollPoller<br/>等待就绪"]
-    F -->|"就绪"| D
-    D --> G["TcpConnection<br/>读入 Buffer"]
-    G --> H(["回显"])
+flowchart TB
+    A["Acceptor · 接受新连接"] --> B["TcpServer · 创建连接"]
+    E["EventLoop · 事件循环"] --> F["EPollPoller · 等待就绪"]
+    B -->|"注册读事件"| D["Channel · 分发事件"]
+    F -->|"返回活跃通道"| D
+    D --> G["TcpConnection · 读取数据"]
+    G --> H(["onMessage · 回显"])
     class A,B ingress
     class E,F aux
     class D,G core
@@ -32,7 +32,7 @@ flowchart LR
     classDef store fill:#FFF1DD,stroke:#DE9B54,color:#803F0B,stroke-width:1.4px
 ```
 
-上方是建立连接的过程，下方是事件循环。两条路径在 `Channel` 相遇。它记录套接字关心哪些事件，以及每种事件该调用哪个回调。
+左侧是建立连接的过程，右侧是事件循环。两条路径在 `Channel` 相遇。它记录套接字关心哪些事件，以及每种事件该调用哪个回调。
 
 | 读代码时可以追踪的问题 | 从哪里开始 |
 | --- | --- |
