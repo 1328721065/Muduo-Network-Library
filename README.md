@@ -16,12 +16,12 @@
 
 ```mermaid
 flowchart TB
-    A["Acceptor · 接受新连接"] --> B["TcpServer · 创建连接"]
-    E["EventLoop · 事件循环"] --> F["EPollPoller · 等待就绪"]
-    B -->|"注册读事件"| D["Channel · 分发事件"]
+    A["Acceptor<br/>接受新连接"] --> B["TcpServer<br/>创建连接"]
+    E["EventLoop<br/>事件循环"] --> F["EPollPoller<br/>等待就绪"]
+    B -->|"注册读事件"| D["Channel<br/>分发事件"]
     F -->|"返回活跃通道"| D
-    D --> G["TcpConnection · 读取数据"]
-    G --> H(["onMessage · 回显"])
+    D --> G["TcpConnection<br/>读取数据"]
+    G --> H(["onMessage<br/>回显数据"])
     class A,B ingress
     class E,F aux
     class D,G core
